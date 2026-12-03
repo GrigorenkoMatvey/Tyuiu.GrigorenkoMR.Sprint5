@@ -16,18 +16,24 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task5.V14.Lib
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
-                    if (double.TryParse(line.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
+                    string[] parts = line.Split(new char[] { ' ', '\t', ',', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+                    foreach (string part in parts)
                     {
-                        // Проверяем, является ли число целым (отбрасываем дробную часть)
-                        if (val == Math.Floor(val))
+                        string normalizedPart = part.Replace(',', '.');
+
+                        if (double.TryParse(normalizedPart, NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
                         {
-                            int intVal = (int)val;
-                            if (intVal % 3 == 0 && intVal > 0)
+                            if (val == Math.Floor(val))
                             {
-                                if (!found || intVal > maxInt)
+                                int intVal = (int)val;
+                                if (intVal % 3 == 0 && intVal > 0)
                                 {
-                                    maxInt = intVal;
-                                    found = true;
+                                    if (!found || intVal > maxInt)
+                                    {
+                                        maxInt = intVal;
+                                        found = true;
+                                    }
                                 }
                             }
                         }
@@ -41,6 +47,7 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task5.V14.Lib
             {
                 factorial *= i;
             }
+
             return factorial;
         }
     }
