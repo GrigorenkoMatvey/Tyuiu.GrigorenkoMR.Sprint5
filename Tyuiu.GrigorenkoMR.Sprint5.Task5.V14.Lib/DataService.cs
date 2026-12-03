@@ -1,5 +1,4 @@
 ﻿using System.IO;
-using System.Globalization;
 using tyuiu.cources.programming.interfaces.Sprint5;
 
 namespace Tyuiu.GrigorenkoMR.Sprint5.Task5.V14.Lib
@@ -16,7 +15,7 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task5.V14.Lib
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
-                    if (double.TryParse(line.Replace(',', '.'), NumberStyles.Any, CultureInfo.InvariantCulture, out double val))
+                    if (double.TryParse(line.Replace('.', ','), out double val))
                     {
                         // Проверяем, является ли число целым (отбрасываем дробную часть)
                         if (val == Math.Floor(val))

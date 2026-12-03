@@ -13,7 +13,7 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task5.V14.Test
             string tempPath = Path.GetTempFileName();
             File.WriteAllLines(tempPath, new string[] { "9", "2.5", "12", "5", "6" });
             double res = ds.LoadFromDataFile(tempPath);
-            Assert.AreEqual(479001600, res);
+            Assert.AreEqual(479001600.00, res);
             File.Delete(tempPath);
         }
     }
