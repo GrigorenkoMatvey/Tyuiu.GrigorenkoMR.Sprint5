@@ -1,4 +1,6 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
+using System.Text.RegularExpressions; 
 using tyuiu.cources.programming.interfaces.Sprint5;
 
 namespace Tyuiu.GrigorenkoMR.Sprint5.Task7.V29.Lib
@@ -8,6 +10,7 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task7.V29.Lib
         public string LoadDataAndSave(string path)
         {
             string pathSaveFile = Path.Combine(Path.GetTempPath(), "OutPutDataFileTask7V29.txt");
+
             FileInfo fileInfo = new FileInfo(pathSaveFile);
             if (fileInfo.Exists)
             {
@@ -21,6 +24,7 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task7.V29.Lib
                 string line;
                 while ((line = reader.ReadLine()) != null)
                 {
+                    string processedLine = ""; 
                     for (int i = 0; i < line.Length; i++)
                     {
                         bool isSingleDigit = false;
@@ -35,15 +39,18 @@ namespace Tyuiu.GrigorenkoMR.Sprint5.Task7.V29.Lib
                                 isSingleDigit = true;
                             }
                         }
+
                         if (!isSingleDigit)
                         {
-                            strLine += line[i];
+                            processedLine += line[i];
                         }
                     }
-                    strLine += Environment.NewLine; 
+                    processedLine = Regex.Replace(processedLine, @"\s+", " ");
+                    strLine += processedLine.Trim() + Environment.NewLine;
                 }
             }
             File.WriteAllText(pathSaveFile, strLine.TrimEnd());
+
             return pathSaveFile;
         }
     }
